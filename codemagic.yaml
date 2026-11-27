@@ -1,7 +1,7 @@
 workflows:
   build-bpre-dmg:
     name: git bad piggies 2022.1.9
-    max_build_duration: 30
+    max_build_duration: 60
     instance_type: mac_mini_m2
     scripts:
       - name: Clone git
@@ -10,4 +10,23 @@ workflows:
           mkdir -p bp
           cd bp
           GIT_LFS_SKIP_SMUDGE=1 git clone --depth=1 --single-branch https://github.com/Aibat309boy/bple202219-macos-ios.git
-
+      - name: Build macOS App with Unity
+        script: |
+          set -e
+          PROJECT_PATH="$CM_BUILD_DIR/bp/bple202219-macos-ios"
+          mkdir -p "$CM_BUILD_DIR/build"
+          /Applications/Unity/Hub/Editor/2022.1.9f1/Unity.app/Contents/MacOS/Unity \
+            -batchmode \
+            -nographics \
+            -quit \
+            -projectPath "$PROJECT_PATH" \
+            -buildTarget OSXUniversal \
+            -buildOSXUniversalPlayer "$CM_BUILD_DIR/build/BPLE-2022.1.9-MacOS.app" \
+            -logFile -
+      - name: Zip .app for download
+        script: |
+          set -e
+          cd "$CM_BUILD_DIR/build"
+          ditto -c -k --sequesterRsrc --keepParent "BPLE-2022.1.9-MacOS.app" "BPLE-2022.1.9-MacOS.app.zip"
+    artifacts:
+      - build/BPLE-2022.1.9-MacOS.app.zip
