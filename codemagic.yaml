@@ -9,5 +9,5 @@ workflows:
           set -e
           mkdir -p bp
           cd bp
-          GIT_LFS_SKIP_SMUDGE=1 git clone --depth=1 --single-branch  https://github.com/anstropleuton/BPLE-2022.1.9.git
+          GIT_LFS_SKIP_SMUDGE=1 git clone --depth=1 --single-branch https://github.com/Aibat309boy/bple202219-macos-ios.git
 
