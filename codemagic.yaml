@@ -3,9 +3,11 @@ workflows:
     name: git bad piggies 2022.1.9
     max_build_duration: 30
     instance_type: mac_mini_m2
-    working_directory: bp
     scripts:
       - name: Clone git
         script: |
           set -e
-          git clone --depth=1 https://github.com/anstropleuton/BPLE-2022.1.9.git
+          mkdir -p bp
+          cd bp
+          GIT_LFS_SKIP_SMUDGE=1 git clone --depth=1 --single-branch  https://github.com/anstropleuton/BPLE-2022.1.9.git
+
